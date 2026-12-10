@@ -102,7 +102,16 @@ class BridgePluginTests(unittest.IsolatedAsyncioTestCase):
                 self.assertFalse(details["music"]["enabled"])
                 self.assertFalse(details["music"]["pending_restart"])
                 rows = core.module_set_enabled("music", True)["modules"]
-                self.assertTrue(next(row for row in rows if row["id"] == "music")["pending_restart"])
+                music = next(row for row in rows if row["id"] == "music")
+                self.assertTrue(music["enabled"])
+                if details["music"].get("live_switch"):
+                    self.assertTrue(music["loaded"])
+                    self.assertFalse(music["pending_restart"])
+                    self.assertIn("folders", music["config"])
+                    self.assertIn("config:music", core.registry.providers)
+                else:
+                    self.assertFalse(music["loaded"])
+                    self.assertTrue(music["pending_restart"])
                 restarted = ChannelApp(home, provider_kind="echo")
                 try:
                     details = {row["id"]: row for row in restarted._module_details()}

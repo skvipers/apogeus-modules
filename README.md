@@ -16,6 +16,8 @@ Optional modules for the [Apogeus personal assistant](https://github.com/skviper
 
 ## Install or update
 
+With Apogeus 0.8.161 and app build 95, open **Settings → Modules → Module catalog** to install or update any of the five ZIP packages. You can enable or disable them in the running server. For older releases or a manual installation, follow the steps below.
+
 1. Download the ZIP for the module you want. Stop the instance. For an update, move the previous plugin directory outside the plugins folder as a backup.
 2. Extract the ZIP into `<home>/plugins/`. For example, Cinema's manifest should be at `<home>/plugins/cinema/module.toml`. To try an experimental module, copy its directory from a tagged version of this repository into the same location.
 3. From the server checkout, run `python -m apogeus --home <home> --provider echo check`, then start the server. Open **Settings → Modules** to check its status. For Cinema, the `/watched` command shows the watch history.
