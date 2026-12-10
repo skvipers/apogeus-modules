@@ -1,0 +1,6 @@
+* text=auto
+*.py text eol=lf
+# Keep released module source bytes identical in checkouts and source archives.
+modules/*/module.py -text -eol
+modules/*/module.toml -text
+modules/LICENSE -text
